@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 186" fill="none">
+ <defs>
+  <pattern id="windows" width="17" height="23" patternUnits="userSpaceOnUse">
+   <path d="M1 1h13v17H1z" fill="#6999d4"/>
+   <path d="M1 1h13v3H1zM1 1h2v17H1z" fill="#3c70b1"/>
+   <path d="M4 4h1v14H4z" fill="#bbdbf3"/>
+  </pattern>
+  <pattern id="glass" width="11" height="32" patternUnits="userSpaceOnUse">
+   <path d="M0 0h9v30H0z" fill="#5387c6"/>
+   <path d="M1 0h2v30H1z" fill="#88b3e4"/>
+   <path d="M0 0h9v4H0z" fill="#315c9f"/>
+  </pattern>
+  <g id="tree">
+   <path d="M0 0C-30-2-29-24-20-32c-5-12 3-27 12-29 1-19 20-20 23 0 9 2 15 16 10 30C40-11 20 1 0 0" fill="currentColor"/>
+   <path d="M0-57v78M0-22l-13-15M0-34l8-12M1-12l15-14" stroke="#255295" stroke-width="1.6"/>
+  </g>
+  <g id="fir">
+   <path d="M0 0L-14-1l8-16-5 1 7-17-4 2L0-56l8 25-4-2 7 17-5-1 8 16z" fill="currentColor"/>
+   <path d="M0-36V8" stroke="#204c8d"/>
+  </g>
+  <g id="wing">
+   <path d="M0 0h117v68H0z" fill="#d2e6fb"/>
+   <path d="M0 5h117v5H0z" fill="#7fa7d6"/>
+   <path d="M0 12h117v50H0z" fill="url(#windows)"/>
+   <path d="M-2 1h122" stroke="#275596" stroke-width="3"/>
+  </g>
+ </defs>
+ <circle cx="366" cy="79" r="52" fill="#ffb465"/>
+ <g fill="#fff">
+  <path d="M31 82h115c-5-5-12-8-21-7-8-14-17-16-28-12-13-26-41-16-43 5-11-2-19 2-23 14M423 67h99c-7-7-16-7-20-7-6-15-21-11-24-10-11-22-35-9-33 5-9 0-17 4-22 12"/>
+  <path d="M177 66h66c-5-4-12-5-17-4-8-18-28-17-31-4-7-2-15 2-18 8"/>
+ </g>
+ <g stroke="#3666a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M119 36q8 0 12 6 1-6 10-10M153 24q6 0 10 4 2-5 8-7M167 47q6-1 9 3 2-4 8-6M425 24q7 1 10 7 6-7 12-6"/>
+ </g>
+ <path d="M0 186Q33 135 86 137t100-17q48-25 127-7t123-4q47-11 94 44v33" fill="#d9e8fc"/>
+ <path d="M0 186q24-29 54-26 5-29 33-27 3-18 21-15 14-29 50-7 18-22 52 12l149 7q18-17 43-12 25-23 54-3 10-5 23 8 29 1 51 63" fill="#bad5f4"/>
+ <use href="#tree" color="#9bbfec" transform="translate(132 150) scale(.93)"/>
+ <use href="#tree" color="#8fb9eb" transform="translate(99 163) scale(.61)"/>
+ <use href="#tree" color="#9ec1e9" transform="translate(465 149) scale(.85)"/>
+ <use href="#wing" transform="translate(94 127)"/>
+ <use href="#wing" transform="translate(308 102) scale(1.08 1.25)"/>
+ <path d="M433 102l26 16v68h-26z" fill="#6d9cd6"/>
+ <path d="M442 122l9 4v16l-9-3zm0 28 9 4v16l-9-3z" fill="#315b9d"/>
+ <path d="M139 119l45-37 46 37v67h-91z" fill="#fdfefe"/>
+ <path d="M184 82h47l49 37h-50z" fill="#315999"/>
+ <path d="M136 120l48-40 48 40" stroke="#3666a3" stroke-width="4"/>
+ <path d="M148 119h69v65h-69z" fill="url(#windows)"/>
+ <path d="M219 89l67-54 66 54v97H219z" fill="#fff"/>
+ <path d="M286 35h34l70 54h-38z" fill="#3869ad"/>
+ <path d="M285 35l-1-30" stroke="#234e90" stroke-width="2"/>
+ <path d="M285 5q9-6 18-2t19 0l-1 16q-10 4-19 0t-17 1z" fill="#fa8138"/>
+ <path d="M352 89h38v97h-38z" fill="#95bae6"/>
+ <path d="M358 94h26v92h-26z" fill="url(#glass)"/>
+ <path d="M213 91l73-59 70 57h35" stroke="#224d8a" stroke-width="4"/>
+ <path d="M230 94l56-45 54 45v92H230z" fill="url(#glass)"/>
+ <path d="M230 94l56-45 54 45v92H230z" stroke="#2b5b9c" stroke-width="2"/>
+ <path d="M231 117l77-49 14 12-91 59zm32 47 77-51v10l-77 52z" fill="#d6eaff" opacity=".23"/>
+ <path d="M254 78v108m31-136v136m31-109v109M230 111h110m-110 32h110" stroke="#eaf4ff" stroke-width="4"/>
+ <path d="M259 151h54v35h-54z" fill="#204980"/>
+ <path d="M269 157h34v29h-34z" fill="#8db7e3"/>
+ <path d="M286 157v29" stroke="#fff" stroke-width="2"/>
+ <path d="M246 149h79l11 6h-99z" fill="#294f87"/>
+ <path d="M237 155h99" stroke="#fff" stroke-width="3"/>
+ <path d="M248 157v29m77-29v29" stroke="#f8fcff" stroke-width="4"/>
+ <use href="#tree" color="#729edc" transform="translate(76 169) scale(.97)"/>
+ <use href="#tree" color="#4680c7" transform="translate(126 170) scale(.68)"/>
+ <use href="#fir" color="#2a60a5" transform="translate(102 181) scale(1.15)"/>
+ <use href="#fir" color="#477fc4" transform="translate(162 182) scale(.7)"/>
+ <use href="#tree" color="#2860a6" transform="translate(417 166) scale(1.12)"/>
+ <use href="#tree" color="#6498d6" transform="translate(468 172) scale(.85)"/>
+ <use href="#fir" color="#214e8e" transform="translate(443 181) scale(1.15)"/>
+ <use href="#fir" color="#437ac0" transform="translate(395 179) scale(.9)"/>
+ <path d="M4 186q14-18 34-10 13-27 37-11 30 1 39 15 14-12 36-6 16-10 31 1 25-21 51 11M333 186q17-23 40-12 13-12 31 0 13-16 29-8 22-12 41 6 28-14 49 14" fill="#376fb5"/>
+ <path d="M46 186q21-20 46-8 13-17 40 1 20-6 31 7m196 0q21-13 43-9 19-17 45-2 28-4 42 11" fill="#234e90"/>
+</svg>
