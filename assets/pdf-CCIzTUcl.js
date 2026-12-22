@@ -81,12 +81,19 @@ end`};t.events.push([`putFont`,function(t){(function(t){var n=t.font,i=t.out,a=t
 `&&!a.characterToGlyph(e.codePointAt(0)))throw Error(`Поле «`+r+`» содержит символ «`+e+`», которого нет в шрифте PDF. Замените его в черновике.`);return i.split(/\n(?: *\n)+/).flatMap((t,r)=>[...r?[``]:[],...t.split(`
 `).flatMap(t=>e.splitTextToSize(t.trim(),n))])}function Uc(e,t,n,{columns:r,inset:i}){let o=t.sections[n.id],s=n.components.map(t=>{let n=o.entries[t.id],s=[t.description,...a.map(e=>n[e])];return{title:Hc(e,t.title.replace(`нравственно-этических`,`нравственно-
 этических`),r[0]-12,`Компонент`),level:n.level??`gray`,cells:s.map((n,a)=>Hc(e,n,r[a+1]-2*i,t.title+` / `+wc[a+1]))}});if(o.comment.trim()){let t=Hc(e,o.comment,1146.52-r[0]-2*i,`Комментарий к общему индикатору`),n=Hc(e,`Комментарий к общему индикатору`,r[0]-12,`Комментарий`);s.push({title:n,cells:[t],level:null})}return s}function*Wc(e,t,n){let{padding:r,lineHeight:i}=n;if(Bc(e,n)<=Ec){yield e;return}let a=e.level?e.cells.slice(0,1):[],o=e.cells.slice(a.length);Bc({...e,cells:a},n)>t&&(t=Ec);let s=o.map(()=>0),c=e.title;for(;o.some((e,t)=>s[t]<e.length);){let n=o.map((e,n)=>{let a=s[n],o=r;for(;s[n]<e.length&&(o+=Rc(e[s[n]])*i,!(o>t));)s[n]++;let c=e.slice(a,s[n]);return c.at(-1)===``&&c.pop(),e[s[n]]===``&&s[n]++,c});yield{...e,title:c,cells:[...a,...n]},c=[...e.title,`(продолжение)`],t=Ec}}function Gc(e,t,n,r){let{gap:i}=r;e.setFontSize(r.fontSize);let a=[[]],o=Ec,s=Uc(e,t,n,r);for(let e of s)for(let t of Wc(e,o,r)){let e=Bc(t,r);if(e>o){let n=a.at(-1);a.push([]),o=Ec;let s=n.at(-1);!t.level&&n.length>1&&Bc(s,r)+i+e<=Ec&&(n.pop(),a.at(-1).push(s),o-=Bc(s,r)+i)}a.at(-1).push(t),o-=e+i}let[c,l]=a;if(a.length===2&&c.length+l.length===s.length&&c.length>2&&l.filter(e=>e.level).length===1){let e=e=>e.reduce((e,t)=>e+Bc(t,r)+i,-i),t=c.at(-1);e(l)+i+Bc(t,r)<e(c)&&(c.pop(),l.unshift(t))}return a.map((e,t)=>({block:n,rows:e,part:t+1,parts:a.length}))}
-// The PDF header has its own type scale, even when a dense table uses smaller text.
+import { isComplete } from './index-lXMzA1Ze.js'
+
+const headingBlue = '#1D4389'
+const accentOrange = '#ED7D31'
+const boldFont = new URL('Inter_700Bold.ttf', import.meta.url).href
+
+// Keep the header independent of the table's automatic font sizing.
 function drawStudentIdentity(doc, draft, box, label) {
   box(14, 14, 395, 62, '#EAF0FB', 10)
-  doc.setFontSize(10)
-  label(['STUDENT', 'PROFILE'], 59, 42, Dc, true)
+  doc.setFont('Inter', 'normal').setFontSize(14).setTextColor(headingBlue)
+  doc.text(['STUDENT', 'PROFILE'], 59, 41, { align: 'center', lineHeightFactor: 1.18 })
   box(104, 18, 300, 54, Ac)
+  doc.setFont('Inter-Bold', 'normal')
 
   const width = 278
   const grade = 'Класс ' + draft.grade.trim()
@@ -105,32 +112,55 @@ function drawStudentIdentity(doc, draft, box, label) {
 
   const name = fit(draft.name, o.name, 18, 2)
   const twoLines = name.parts.length === 2
-  const gradeLine = fit(grade, 'Класс', twoLines ? 13 : 14, 1)
+  const gradeLine = fit(grade, 'Класс', twoLines ? 13 : 16, 1)
   doc.setFontSize(name.size)
-  doc.setTextColor(Dc)
+  doc.setTextColor(headingBlue)
   doc.text(name.parts, 115, twoLines ? 33 : 41, { lineHeightFactor: 1.1 })
   doc.setFontSize(gradeLine.size)
-  label(gradeLine.parts[0], 115, twoLines ? 66 : 61, Oc)
+  label(gradeLine.parts[0], 115, twoLines ? 66 : 62, accentOrange)
 }
 
 function drawSpecialists(doc, draft, label) {
   const withTherapist = r(draft)
-  doc.setFontSize(13)
+  doc.setFont('Inter-Bold', 'normal').setFontSize(13)
+  const roleX = 398
+  const nameX = roleX + Math.max(doc.getTextWidth(o.examiner), doc.getTextWidth(o.therapist)) + 12
   function person(field, baseline) {
     const title = o[field]
-    const lines = Hc(doc, title + ' — ' + draft[field].trim(), 800, title)
+    const lines = Hc(doc, draft[field].trim(), 1154 - nameX, title)
     if (lines.length > 1) {
       throw Error('Поле «' + title + '» не помещается в шапке PDF. Проверьте имя и фамилию.')
     }
-    label(lines[0], 350, baseline, Dc)
+    label(title, roleX, baseline, accentOrange)
+    label(lines[0], nameX, baseline, headingBlue)
   }
   person('examiner', withTherapist ? 112 : 121)
   if (withTherapist) person('therapist', 129)
 }
 
-function drawProfileSheet(doc, draft, sheet, page, total, layout) {
+function drawSectionTabs(doc, draft, activeId, destinations, box, label) {
   const blocks = t
-  const hasResults = s
+  doc.setFont('Inter-Bold', 'normal').setFontSize(11)
+  label('Результаты диагностики и мониторинга по ключевым сферам', 427, 24, headingBlue)
+  blocks.forEach((sphere, index) => {
+    const x = 427 + index * 188.88
+    const destination = destinations.get(sphere.id)
+    const level = destination ? draft.sections[sphere.id].level : 'gray'
+    const active = sphere.id === activeId
+    box(x, 32, 182.88, 44, jc[level][1], 6)
+    if (active) {
+      doc.setDrawColor(headingBlue).setLineWidth(2)
+      doc.roundedRect(x, 32, 182.88, 44, 6, 6, 'S')
+    }
+    doc.setFont('Inter-Bold', 'normal').setFontSize(10)
+    label(sphere.title, x + 9, 50, headingBlue)
+    doc.setFont('Inter', 'normal')
+    label(sphere.en, x + 9, 65, headingBlue)
+    if (destination) doc.link(x, 32, 182.88, 44, { pageNumber: destination, magFactor: 'Fit' })
+  })
+}
+
+function drawProfileSheet(doc, draft, sheet, page, total, layout, destinations) {
   const { fontSize, lineHeight, padding, inset, columns, gap } = layout
   const { block, rows, part, parts } = sheet
   const level = draft.sections[block.id].level ?? 'gray'
@@ -151,17 +181,7 @@ function drawProfileSheet(doc, draft, sheet, page, total, layout) {
   }
 
   drawStudentIdentity(doc, draft, box, label)
-  doc.setFontSize(fontSize)
-  label('Результаты диагностики и мониторинга по ключевым сферам', 427, 24)
-  blocks.forEach((sphere, index) => {
-    const x = 427 + index * 188.88
-    const active = sphere.id === block.id
-    const section = draft.sections[sphere.id]
-    const state = hasResults(section) ? section.level : 'gray'
-    box(x, 32, 182.88, 44, state ? colors[state][1] : '#EAF0FB', 6, active ? blue : undefined)
-    label(sphere.title, x + 9, 50, active ? blue : textBlue)
-    label(sphere.en, x + 9, 65, active ? blue : textBlue)
-  })
+  drawSectionTabs(doc, draft, block.id, destinations, box, label)
 
   const heights = rows.map(row => Bc(row, layout))
   if (layout === Nc && block.id === i.id && parts === 1 && rows.length === Lc.length &&
@@ -173,12 +193,18 @@ function drawProfileSheet(doc, draft, sheet, page, total, layout) {
   const extra = count ? Math.min((Ec - used) / count, parts > 1 ? lineHeight : Infinity) : 0
   box(14, 86, 1162.52, top + used + extra * count - 78, '#EAF0FB', 9, rule)
   box(left, 94, 1146.52, 45, white, 7, rule)
-  box(31, 103, 27, 27, colors[level][0], 5)
+  const entries = draft.sections[block.id].entries
+  const complete = block.components.filter(component => isComplete(entries[component.id])).length
+  box(29, 99, 38, 35, colors[level][1], 6)
+  doc.setFont('Inter-Bold', 'normal').setFontSize(11)
+  label(complete + '/' + block.components.length, 48, 120, headingBlue, true)
   const suffix = parts > 1 ? ' · ' + part + ' из ' + parts : ''
-  label(block.title + suffix, 71, 113)
-  label(block.en, 71, 127)
+  doc.setFontSize(14)
+  label(block.title + suffix, 79, 113, headingBlue)
+  doc.setFont('Inter', 'normal').setFontSize(11)
+  label(block.en, 79, 129, headingBlue)
   drawSpecialists(doc, draft, label)
-  doc.setFontSize(fontSize)
+  doc.setFont('Inter', 'normal').setFontSize(fontSize)
 
   if (rows[0].level) {
     let x = left
@@ -212,4 +238,51 @@ function drawProfileSheet(doc, draft, sheet, page, total, layout) {
   const number = page + ' / ' + total
   label(number, 1168.52 - doc.getTextWidth(number), 835, textBlue)
 }
-async function qc(n){let r=Object.values(e(n));if(r.length)throw Error(r.join(`. `));let a=c(n)[0];if(a)throw Error(a.block.title+` — `+a.message);let o=new Z({orientation:`landscape`,unit:`pt`,format:[xc,Sc],compress:!0,putOnlyUsedFonts:!0});o.addFileToVFS(`Inter.ttf`,await Vc(bc)),o.addFont(`Inter.ttf`,`Inter`,`normal`),o.setFont(`Inter`,`normal`),o.setProperties({title:`Профайл ученика`,author:`Летово`}),o.setLanguage(`ru`);let l=[];for(let e of t){if(!s(n.sections[e.id]))continue;let t=Nc,r=Gc(o,n,e,t),a=e.id===i.id?[Fc[0],Fc[1],Ic,Fc[2]]:Fc;for(let i of a){if(r.length===1)break;let a=Gc(o,n,e,i);a.length<r.length&&(r=a,t=i)}for(let e of r)l.push({sheet:e,layout:t})}if(!l.length)throw Error(`Добавьте диагностический блок.`);return l.forEach(({sheet:e,layout:t},r)=>{o.setFontSize(t.fontSize),r&&o.addPage([xc,Sc],`landscape`),drawProfileSheet(o,n,e,r+1,l.length,t)}),{blob:o.output(`blob`),count:l.length,compact:l.some(e=>e.layout!==Nc)}}export{qc as makePdf,u as t};
+async function makePdf(draft) {
+  const identityErrors = e
+  const indicatorErrors = c
+  const errors = Object.values(identityErrors(draft))
+  if (errors.length) throw Error(errors.join('. '))
+  const issue = indicatorErrors(draft)[0]
+  if (issue) throw Error(issue.block.title + ' — ' + issue.message)
+
+  const doc = new Z({ orientation: 'landscape', unit: 'pt', format: [xc, Sc], compress: true, putOnlyUsedFonts: true })
+  const [medium, bold] = await Promise.all([Vc(bc), Vc(boldFont)])
+  doc.addFileToVFS('Inter.ttf', medium)
+  doc.addFont('Inter.ttf', 'Inter', 'normal')
+  doc.addFileToVFS('Inter-Bold.ttf', bold)
+  doc.addFont('Inter-Bold.ttf', 'Inter-Bold', 'normal')
+  doc.setFont('Inter', 'normal')
+  doc.setProperties({ title: 'Профайл ученика', author: 'Летово' })
+  doc.setLanguage('ru')
+  doc.setDisplayMode('fullpage', 'single')
+
+  // Resolve destinations after choosing the layout, since a section can span several pages.
+  const pages = []
+  const destinations = new Map()
+  const blocks = t
+  const hasResults = s
+  for (const block of blocks) {
+    if (!hasResults(draft.sections[block.id])) continue
+    let layout = Nc
+    let sheets = Gc(doc, draft, block, layout)
+    const alternatives = block.id === i.id ? [Fc[0], Fc[1], Ic, Fc[2]] : Fc
+    for (const candidate of alternatives) {
+      if (sheets.length === 1) break
+      const compact = Gc(doc, draft, block, candidate)
+      if (compact.length < sheets.length) {
+        sheets = compact
+        layout = candidate
+      }
+    }
+    destinations.set(block.id, pages.length + 1)
+    for (const sheet of sheets) pages.push({ sheet, layout })
+  }
+  if (!pages.length) throw Error('Добавьте диагностический блок.')
+  pages.forEach(({ sheet, layout }, index) => {
+    if (index) doc.addPage([xc, Sc], 'landscape')
+    drawProfileSheet(doc, draft, sheet, index + 1, pages.length, layout, destinations)
+  })
+  return { blob: doc.output('blob'), count: pages.length, compact: pages.some(page => page.layout !== Nc) }
+}
+export { makePdf, u as t }
