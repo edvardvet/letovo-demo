@@ -81,7 +81,6 @@ end`};t.events.push([`putFont`,function(t){(function(t){var n=t.font,i=t.out,a=t
 `&&!a.characterToGlyph(e.codePointAt(0)))throw Error(`Поле «`+r+`» содержит символ «`+e+`», которого нет в шрифте PDF. Замените его в черновике.`);return i.split(/\n(?: *\n)+/).flatMap((t,r)=>[...r?[``]:[],...t.split(`
 `).flatMap(t=>e.splitTextToSize(t.trim(),n))])}function Uc(e,t,n,{columns:r,inset:i}){let o=t.sections[n.id],s=n.components.map(t=>{let n=o.entries[t.id],s=[t.description,...a.map(e=>n[e])];return{title:Hc(e,t.title.replace(`нравственно-этических`,`нравственно-
 этических`),r[0]-12,`Компонент`),level:n.level??`gray`,cells:s.map((n,a)=>Hc(e,n,r[a+1]-2*i,t.title+` / `+wc[a+1]))}});if(o.comment.trim()){let t=Hc(e,o.comment,1146.52-r[0]-2*i,`Комментарий к общему индикатору`),n=Hc(e,`Комментарий к общему индикатору`,r[0]-12,`Комментарий`);s.push({title:n,cells:[t],level:null})}return s}function*Wc(e,t,n){let{padding:r,lineHeight:i}=n;if(Bc(e,n)<=Ec){yield e;return}let a=e.level?e.cells.slice(0,1):[],o=e.cells.slice(a.length);Bc({...e,cells:a},n)>t&&(t=Ec);let s=o.map(()=>0),c=e.title;for(;o.some((e,t)=>s[t]<e.length);){let n=o.map((e,n)=>{let a=s[n],o=r;for(;s[n]<e.length&&(o+=Rc(e[s[n]])*i,!(o>t));)s[n]++;let c=e.slice(a,s[n]);return c.at(-1)===``&&c.pop(),e[s[n]]===``&&s[n]++,c});yield{...e,title:c,cells:[...a,...n]},c=[...e.title,`(продолжение)`],t=Ec}}function Gc(e,t,n,r){let{gap:i}=r;e.setFontSize(r.fontSize);let a=[[]],o=Ec,s=Uc(e,t,n,r);for(let e of s)for(let t of Wc(e,o,r)){let e=Bc(t,r);if(e>o){let n=a.at(-1);a.push([]),o=Ec;let s=n.at(-1);!t.level&&n.length>1&&Bc(s,r)+i+e<=Ec&&(n.pop(),a.at(-1).push(s),o-=Bc(s,r)+i)}a.at(-1).push(t),o-=e+i}let[c,l]=a;if(a.length===2&&c.length+l.length===s.length&&c.length>2&&l.filter(e=>e.level).length===1){let e=e=>e.reduce((e,t)=>e+Bc(t,r)+i,-i),t=c.at(-1);e(l)+i+Bc(t,r)<e(c)&&(c.pop(),l.unshift(t))}return a.map((e,t)=>({block:n,rows:e,part:t+1,parts:a.length}))}
-import { isComplete } from './index-lXMzA1Ze.js'
 
 const headingBlue = '#1D4389'
 const accentOrange = '#ED7D31'
@@ -194,10 +193,10 @@ function drawProfileSheet(doc, draft, sheet, page, total, layout, destinations) 
   box(14, 86, 1162.52, top + used + extra * count - 78, '#EAF0FB', 9, rule)
   box(left, 94, 1146.52, 45, white, 7, rule)
   const entries = draft.sections[block.id].entries
-  const complete = block.components.filter(component => isComplete(entries[component.id])).length
+  const greenCount = block.components.filter(component => entries[component.id].level === 'green').length
   box(29, 99, 38, 35, colors[level][1], 6)
   doc.setFont('Inter-Bold', 'normal').setFontSize(11)
-  label(complete + '/' + block.components.length, 48, 120, headingBlue, true)
+  label(greenCount + '/' + block.components.length, 48, 120, headingBlue, true)
   const suffix = parts > 1 ? ' · ' + part + ' из ' + parts : ''
   doc.setFontSize(14)
   label(block.title + suffix, 79, 113, headingBlue)
